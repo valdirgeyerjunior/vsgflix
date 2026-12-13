@@ -171,6 +171,9 @@ footer .logo{font-size:1.4rem;display:inline-block;margin-bottom:12px}
     #tv-titulo{font-size:1.7rem}
 }
 
+#detalhes-player{background:#000}
+#detalhes-video{width:100%;aspect-ratio:16/9;border:0;display:block}
+
 </style>
 </head>
 <body>
@@ -260,13 +263,14 @@ footer .logo{font-size:1.4rem;display:inline-block;margin-bottom:12px}
     <!-- DETALHES -->
     <dialog id="detalhes">
         <button class="fechar" id="btn-fechar" aria-label="Fechar">✕</button>
+        <div id="detalhes-player"><iframe id="detalhes-video" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         <img id="detalhes-img" alt="">
         <div class="detalhes-corpo">
             <h2 id="detalhes-titulo"></h2>
             <p id="detalhes-meta"></p>
             <p id="detalhes-sinopse"></p>
             <div class="detalhes-botoes">
-                <a id="btn-trailer" class="btn btn-branco" target="_blank" rel="noopener">▶ Ver trailer</a>
+                <a id="btn-trailer" class="btn btn-branco" target="_blank" rel="noopener">▶ Trailer no YouTube</a>
                 <button id="btn-lista" class="btn btn-cinza">+ Minha Lista</button>
             </div>
         </div>
@@ -279,6 +283,7 @@ const DADOS = {"series": [{"id": "s169", "name": "Breaking Bad", "genres": ["Dra
 const SERIES = DADOS.series;
 const FILMES = DADOS.movies;
 const TUDO = [...SERIES, ...FILMES];
+const TRAILERS = {"s169": "HhesaQXLuRY", "s180": "oBZrZij2-g8", "s465": "KKRBAFlN5ww", "s82": "KPLWWIOCOOQ", "s179": "uDcQbk78CSw", "s335": "y9ZouUyPKx8", "s787": "29_gA_GDGvE", "s919": "LV-nazLVmgo", "s2": "WYDWSNMTauQ", "s40": "NlJZ-YgAt-c", "s204": "bS-4JP9w49Q", "s206": "j7ZXaSMffjo", "s396": "yfUDIPUETUg", "s491": "Wba62HzirRo", "s527": "KMx4iFcozK0", "s555": "RrYIrktLthc", "s768": "c8aFcHFu8QM", "s106": "86zzu8wz0-U", "s118": "ochALVreLR0", "s166": "FAJbR0xad2U", "s216": "WNhH00OIPP0", "s251": "tu3mP0c51hE", "s539": "aqPQANQScD4", "s565": "mFIojradr4Y", "s748": "fxGJyYb9_po", "s29": "9GgxinPwAGc", "s32": "ju75Sd4yAZw", "s61": "do_BCA-vR9E", "s158": "O-Z9DJfK0uU", "s164": "VI7haj7HTCA", "s429": "IvGmRULJ4R8", "s430": "Y092Bi7r6pw", "s523": "r60Nw2fWgvw", "s538": "aWmtcYvhj68", "s554": "P8kkHMJyOYI", "s618": "PjElOuIECdE", "s663": "klSVH4dJrGU", "s157": "wt7NPuabEgQ", "s269": "lcvUGs3xaDM", "s353": "PtDQbbLj5t0", "s427": "-1v_q6TWAL4", "s431": "RasWhgd4vao", "s473": "iksrM_LNZ6s", "s526": "tNcDHWpselE", "s542": "scnlFwkMtVU", "s577": "vqdpLnbTWg0", "s665": "6yqx0VrbOhI", "s716": "HcIMY1Ah3aw", "s757": "lUWttg8aA9I", "s1128": "4j-PzuxcKcc", "s1216": "M5hPOuzdMSE", "s10": "uar1rWVAJV0", "s19": "t-775JyzDTk", "s64": "dFSKBllxRIw", "s143": "Vm4tx1O9GAc", "s150": "9tvkYS5cA58", "s151": "wC8ovJYAU3U", "s161": "VvGuA8dqVUM", "s182": "rT2Y5jjBNpQ", "s305": "Mx1NzA9z708", "s306": "jjJzPdbzGuY", "s358": "Ou2TvLK9jzg", "s475": "uoD-Gw5oqrQ", "s490": "pKFUZ10Wmbw", "s493": "9mx_D7UfZZg", "s532": "YY4__ZDJCnA", "s563": "ZLW2jkd6E7g", "s670": "EGK5qtXuc1Q", "s677": "rtUQqiIa0oI", "s766": "7hRy2N2CMhQ", "s1072": "Na4v8CeKnxM", "s51": "z9rKY8MLWTU", "s76": "paBZJJXUEtg", "s102": "qRpqQsdU-dg", "s112": "oUIK01ek-Ko", "s133": "ff-XiZzJLxw", "s210": "8NXTgEw05Tk", "s315": "WIfnM9ntFc8", "s318": "C4W4L9TLJa8", "s434": "KGep0zk942Y", "s464": "Q1fXW-dU1Cc", "s492": "yakNuRVzKBg", "s530": "hQXKyIG_NS4", "s790": "jUeBoQA2gTQ", "s804": "vo1MZQODKQM", "s1121": "OhNwckCLzis", "s7": "KyFmS3wRPCQ", "s16": "YFXHfEqMcis", "s35": "OkbfvPeH3G0", "s62": "GXrDYboUnnw", "s68": "l77YEqeizdA", "s74": "HVgh0AhN-g8", "s116": "nn2Q69pSC_M", "s123": "KTu8iDynwNc", "s167": "-Tldme1j_Ec", "s168": "gSaua8MSDzg", "s175": "8QnMmpfKWvo", "s191": "pWrioRji60A", "s194": "Es3B24z8fdA", "s304": "jxkGUWRJV24", "s323": "c5iVTy-GuJ0", "s395": "wJRvv2sb83o", "s478": "gkIyHSitUMc", "s488": "22R0j8UKRzY", "s499": "c7TJ_8wYKOE", "s501": "tApAYv_vEUY", "s506": "D-JH9dxiwyk", "s541": "AL9zLctDJaU", "s714": "Y8TT-DdEE6U", "s769": "JLCHABIYYAo", "tt1825683": "xjDjIWPwcPU", "tt1392190": "hEJnMQG9ev8", "tt0451279": "1Q8fG0TtVAY", "tt0017136": "gdtZv3XROnc", "tt2380307": "Rvr68u6k5sI", "tt5013056": "F-eMt3SrfFU", "tt2527336": "Q0CbN8sfihY", "tt3315342": "Div0iP65aZo", "tt3501632": "ue80QwXMRHg", "tt0024216": "7-H5jiGZeTM", "tt3606756": "i5qOzqD9Rms", "tt2488496": "sGbxmsDFVnE", "tt0029843": "BpqR6Ca-LL8", "tt3890160": "zTvJJnoWIPk", "tt2250912": "rk-dF1lIbIg", "tt2948356": "jWM0ct-OLsM", "tt1049413": "HWEW_qTLSEE", "tt3450958": "JDcAlo8i2y8", "tt0040897": "XZ8Q9mOYJgE", "tt0073195": "U1fu_sA7XhE", "tt0468569": "EXeTwQWrcwY", "tt0056172": "_AznzZAlwVA", "tt3498820": "dKrVegVI0Us", "tt3040964": "uo8r-lkPQlk", "tt3521164": "n7f6hlKsxxo", "tt1201607": "5NYt1qirBWg", "tt0029583": "5fzZFQBXSLM", "tt0120363": "xNWSGRD5CzU", "tt0435761": "2BlMNH1QTeE", "tt0266543": "wZdpNglLbt8", "tt2277860": "JhvrQeY3doI", "tt0032910": "GBgyVY_ClzQ", "tt0114709": "v-PjgYDrg70", "tt4302938": "qZefKaANfe0", "tt0892769": "M34P44nuRRc", "tt2872750": "uWX-XTJlOr8", "tt5104604": "dt__kig8PVU", "tt0033563": "ocWpGdITSR4", "tt0910970": "CZ1CATNbXg0", "tt1490017": "fZ_JOBCLF-I", "tt0382932": "NgsQ8mVkN8w", "tt0317705": "-UaGUdNJdRQ", "tt0102587": "z1a9AV5ii_o", "tt0063823": "vefJAtG-ZKI", "tt0101414": "pnkgw6pAKkM", "tt0120630": "AEOfT7hUcDs", "tt4116284": "h6DOpfJzmo0", "tt0107688": "wr6N_hZyBCk", "tt0198781": "CGbgaHoapFM", "tt0129167": "obLtyj8hfFk", "tt5116410": "ljiBRTKc0Wc", "tt2401878": "WQkHA3fHk_0", "tt4925292": "cNi_HC839Wo", "tt7349662": "pFc6I0rgmgY", "tt0025316": "Kd509cLN-9U", "tt7014006": "y8lFgF_IjPw", "tt5462602": "jcD0Daqc3Yw", "tt0027977": "GLeDdzGUTq0", "tt0045152": "lSE8sl2-PZg", "tt0058182": "Pbg8T9r1DiQ", "tt3783958": "0pdqf4P9MB8", "tt0032904": "oCfuPPR7wnQ", "tt5027774": "Jit3YhGx5pU", "tt0041546": "lTOeAGSV5Ro", "tt0057012": "jPU1AYTxwg4", "tt9019280": "E9eAshaPvYw", "tt5095030": "8_rTIAOohas", "tt0046250": "2vm2FdHg7Io", "tt3104988": "ZQ-YX-5bAs0", "tt5247022": "32exBSNsaBw", "tt5688932": "XthLQZWIshQ", "tt0015864": "kDlEvaKBkhU", "tt0071853": "urRkGvhXc8w", "tt3521126": "cMKX2tE5Luk", "tt0053779": "1BeWEPXWDX4", "tt1655442": "YB9Oq0hn5KY", "tt0021749": "2UOmYG58_ZE", "tt3799694": "GQR5zsLHbYw", "tt0033467": "8dxh3lwdOFw", "tt4975722": "9NJj12tJzqc", "tt0034583": "MF7JH_54d8c", "tt0042192": "MILphnfj2mo", "tt6644200": "WR7cc5t7tv8", "tt1020072": "kPgs2zshD9Y", "tt1895587": "EwdCIpbTN5g", "tt5580390": "XFYWazblaUA", "tt2543164": "tFMo3UJ4B4g", "tt0068646": "UaVTIH8mujA", "tt1454468": "OiTiKOy59o4", "tt3892172": "_07ktacEGo8", "tt1065073": "Y0oX0xiwOv8", "tt2024544": "z02Ie8wKKRg", "tt0033870": "Yv-BPuqhW9U", "tt4034228": "gsVoD0pTge0", "tt1024648": "JW3WfSFgrVY", "tt0059646": "-jdUAZ-tstk", "tt5649144": "WwQ-NH1rRT4", "tt0047396": "m01YktiEZCw", "tt0048424": "Y8dX6ZKJe2o", "tt0078748": "jQ5lPt9edzQ", "tt0022100": "nsVproWjN6c", "tt0052311": "V-Oqn2hMp1M", "tt0075314": "T5IligQP7Fo", "tt0020629": "hf8EYbVxtCY", "tt5052448": "DzfpyUB60YY", "tt0054215": "DTJQfFQ40lI", "tt2321549": "k5WQZzDRVtw", "tt0021884": "8aulMPhE12g", "tt0063522": "BjpA6IH_Skc", "tt0090605": "oSeQQlaCZgU", "tt5637996": "96Itg4gjtts", "tt1139797": "ICp4g9p_rgo", "tt7784604": "V6wWKNij_1M", "tt0022913": "6DZ9n1Fw3Sw", "tt0063350": "o7xO_ciIEeA", "tt0069995": "BI9bYR0SoMs", "tt0102926": "6iB21hsprAQ", "tt0457430": "jVZRnnVSQ8k", "tt6674752": "iQXmlf3Sefg", "tt0056869": "0fJh2gIBOto", "tt0077651": "ek1ePFp-nBI", "tt0055018": "DU3BR_9WMgI", "tt7371706": "NsIilFNNmkY", "tt0077745": "vc_0dlmSq7I", "tt1127180": "PPOaxHqoYxo", "tt0045888": "ezUtqfB24Cg", "tt2326554": "_YGmTdo3vuY", "tt1396484": "xKJmEC5ieOk", "tt0074285": "jkUw2nh6fT0", "tt0083907": "NL6mioAlpJk", "tt0041959": "r9yyDEDGlr0", "tt0037008": "KgGtRJY516E", "tt0053125": "cPNiwc3ogIo", "tt2582782": "JQoqsKoJVDw", "tt0052357": "Z5jvQwwHQNY", "tt0032976": "LFVhB54UqvQ", "tt0038355": "n-K49CUaeto", "tt0071315": "T37QkBc4IGY", "tt0046268": "9SX-jF6dTPU", "tt0026029": "LBcNfAcU-Lc", "tt0119488": "6sOXrY5yV4g", "tt0030341": "YihbNGUNQmU", "tt1074638": "6kw1UVovByw", "tt0044706": "g9CR_tib0CA", "tt0071562": "9O1Iy9od7-A", "tt0052561": "LwX8NiXv9Hw", "tt0044079": "J1iSS5r0OVE", "tt2872718": "u1uP_8VJkDQ", "tt0049366": "vc_0dlmSq7I", "tt8641788": "mQ3W4fVIybo", "tt0056218": "Q2c5-L5qBvM", "tt0071360": "iFgiWboUFnw", "tt0049223": "AxQ9GG6hUDM", "tt0058150": "MA65V-oLKa8", "tt0075860": "dSpQ3G08k48", "tt2017038": "no1rl9Gvx-s", "tt0032138": "FfpF8UUVTeM", "tt2096673": "yRUAzGQ3nSY", "tt0083866": "DSx8Jobx-Gs", "tt0038650": "iLR3gZrU2Xo", "tt0058331": "YfkEQDPlb8g", "tt0039628": "leDD6Y-Nyqg", "tt0093779": "O3CIXEAjcc8", "tt0094737": "BGDTNhHYJ94", "tt1865505": "VrhoOzW8oF8", "tt0110357": "7TavVZMewpY", "tt0096438": "tYkZNPBxZyk", "tt1204342": "C4YhbpuGdwQ", "tt0112431": "yuzXPzgBDvo", "tt0058385": "ZJBM6qs22sE", "tt0312004": "B_SL-tUZMos", "tt0032455": "h_j5NvHWmpM", "tt0166896": "BauhJIjn9Uk", "tt0970179": "Hv3obL9HqyY", "tt0432283": "n2igjYFojUo", "tt0103639": "-G5XI61Y9ms", "tt0461770": "IJwUFq8uOr0", "tt2294629": "TbQm5doF_Uc", "tt1646971": "M34P44nuRRc", "tt3901826": "19PLc6hpTvA", "tt0327597": "m9bOpeuvNwY", "tt0097757": "kpGo2_d3oYE", "tt0044081": "u9YgJjSCT08", "tt0047296": "vOdYAXOfLMc", "tt0067328": "5LoWGwN4ToE", "tt0032551": "fOuAZLA_jWQ", "tt0061512": "cxKUupk0kbY", "tt0031381": "0X94oZgJis4", "tt0057091": "q-aZV95YSr0", "tt0015648": "kS5kzTbNKjs", "tt0043278": "o2WAMZRCbpU", "tt0040725": "_mHgGU4AbOA", "tt0053221": "WPO12ZzGS84", "tt0051036": "gBbPlyHxj8c", "tt0035446": "Y2QwdLT03zI", "tt0032599": "-IS-KvD2_Zo", "tt0043265": "sFVu74-A6kI", "tt0067116": "ncWxtpXn3gA", "tt0053291": "97TYs2YXbJw", "tt0045810": "60CM2-mFJWQ", "tt0036868": "1yc5PugV4mk", "tt0050613": "LY7ETIO1KB8", "tt0049730": "ii_7QnXPQxA", "tt0054331": "HcIMY1Ah3aw", "tt0004972": "i18z1EQCoyg", "tt0050212": "RlC7XBayj0s", "tt0050825": "FESvZ0HG2p4", "tt0054167": "0pOdgj4zKKA", "tt0060196": "IFNUGzCOQoI", "tt1403865": "aOHGKCle-aY", "tt0064116": "c8CJ6L0I6W8", "tt0105695": "ftTX4FoBWlE", "tt0065214": "NeqQdOGtBmw", "tt6412452": "_2PyxzSH1HM", "tt0049261": "iUYO2kk1Fek", "tt0047136": "xVLDdyMYyH0", "tt1517252": "AV9iah71iPQ", "tt0056217": "Q6iEna2pJqM", "tt0071230": "tb2fYUKJdN8", "tt0381849": "jX1m45CwvJ8", "tt1853728": "0fUCuvNlOCg", "tt0116905": "UffK-IHM1B0", "tt0064115": "YdJW2UxvSFQ", "tt0065126": "aOHGKCle-aY", "tt2494362": "0ZbwtHi-KSE", "tt0054047": "q-RBA0xoaWU", "tt0067411": "Xkr5p0XCaUQ", "tt0093605": "VllIQYnC20s", "tt0421238": "BL9l9W49SRY", "tt2304963": "iR5o8omffT8", "tt0099348": "uc8NMbrW7mI", "tt2398231": "SAYQklUPLBI", "tt3460252": "nIOmotayDMY", "tt0316356": "4werfN6fQ44"};
 
 const GENEROS = {Drama:"Drama",Comedy:"Comédia",Action:"Ação","Science-Fiction":"Ficção científica",Crime:"Crime",Thriller:"Suspense",Horror:"Terror",Romance:"Romance",Adventure:"Aventura",Fantasy:"Fantasia",Mystery:"Mistério",Family:"Família",History:"História",Anime:"Animação",Animation:"Animação",Supernatural:"Sobrenatural",Espionage:"Espionagem",Legal:"Jurídico",Medical:"Médico",Western:"Faroeste",War:"Guerra",Music:"Música",Sports:"Esporte"};
 const traduzir = g => GENEROS[g] || g;
@@ -443,8 +448,17 @@ const dialogo = document.getElementById("detalhes");
 function abrirDetalhes(item){
     detalhesAtual = item;
     const img = document.getElementById("detalhes-img");
-    img.src = item.image.original || item.image.medium;
-    img.alt = "Cartaz de " + item.name;
+    const player = document.getElementById("detalhes-player");
+    const video = document.getElementById("detalhes-video");
+    const trailer = TRAILERS[item.id];
+    if (trailer){
+        player.hidden = false; img.hidden = true;
+        video.src = "https://www.youtube-nocookie.com/embed/" + trailer + "?autoplay=1&rel=0";
+    } else {
+        player.hidden = true; img.hidden = false; video.src = "";
+        img.src = item.image.original || item.image.medium;
+        img.alt = "Cartaz de " + item.name;
+    }
     document.getElementById("detalhes-titulo").textContent = item.name;
     document.getElementById("detalhes-meta").innerHTML = metaHTML(item) +
         (item.status ? `<span>${item.status === "Running" ? "Em exibição" : "Finalizada"}</span>` : "");
@@ -456,8 +470,13 @@ function abrirDetalhes(item){
     atualizarBotaoLista();
     dialogo.showModal();
 }
-document.getElementById("btn-fechar").addEventListener("click", () => dialogo.close());
-dialogo.addEventListener("click", e => { if (e.target === dialogo) dialogo.close(); });
+function fecharDetalhes(){
+    document.getElementById("detalhes-video").src = "";
+    dialogo.close();
+}
+document.getElementById("btn-fechar").addEventListener("click", fecharDetalhes);
+dialogo.addEventListener("click", e => { if (e.target === dialogo) fecharDetalhes(); });
+dialogo.addEventListener("close", () => { document.getElementById("detalhes-video").src = ""; });
 
 // ---------- Minha Lista ----------
 function lerLista(){ try { return JSON.parse(localStorage.getItem("vsgflix-lista")) || []; } catch { return []; } }
